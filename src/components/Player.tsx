@@ -440,6 +440,12 @@ export function Player({ episodeId, title, subtitle, backHref, prevHref, nextHre
     resumeAt.current = videoRef.current?.currentTime ?? 0;
     restart();
     setAudioIndex(idx);
+    // lembra a escolha para os próximos episódios deste título
+    void fetch(`/api/audio-preference/${episodeId}`, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ audio: idx }),
+    });
   }
 
   const togglePlay = useCallback(() => {

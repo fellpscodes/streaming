@@ -57,6 +57,13 @@
       "when": 1792172202730,
       "tag": "0007_app_settings",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "6",
+      "when": 1796152072893,
+      "tag": "0008_audio_pref",
+      "breakpoints": true
     }
   ]
 }

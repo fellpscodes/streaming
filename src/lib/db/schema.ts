@@ -23,6 +23,11 @@ export interface SubtitlePref {
   label?: string;
   lang?: string | null;
 }
+/** Áudio escolhido pelo usuário para um título (descrição da faixa, não o índice, que muda entre arquivos). */
+export interface AudioPref {
+  lang: string | null;
+  title: string | null;
+}
 /** Marcas manuais de abertura/encerramento, em segundos; valem para o título inteiro. */
 export interface SkipMarks {
   introStart?: number | null;
@@ -78,6 +83,8 @@ export const titles = sqliteTable(
     cast: text("cast", { mode: "json" }).$type<CastMember[]>(),
     // Legenda preferida neste título (vale para todos os episódios).
     subtitlePref: text("subtitle_pref", { mode: "json" }).$type<SubtitlePref>(),
+    // Áudio preferido neste título (vale para todos os episódios).
+    audioPref: text("audio_pref", { mode: "json" }).$type<AudioPref>(),
     // Abertura/encerramento marcados à mão (usados quando o arquivo não tem capítulos).
     skipMarks: text("skip_marks", { mode: "json" }).$type<SkipMarks>(),
   },
