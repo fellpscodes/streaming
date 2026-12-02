@@ -58,7 +58,7 @@ export function ffmpegArgs(input: string, output: string, plan: PlayPlan, videoC
     args.push("-c:v", "libx264", "-preset", "veryfast", "-crf", "16", "-pix_fmt", "yuv420p", "-profile:v", "high");
   }
   if (plan.audio === "copy") args.push("-c:a", "copy");
-  else if (plan.audio === "aac") args.push("-c:a", "aac", "-b:a", "384k");
+  else if (plan.audio === "aac") args.push("-c:a", "aac", "-b:a", "320k");
   args.push("-sn", "-dn", "-map_metadata", "-1", "-movflags", "+faststart", "-f", "mp4", output);
   return args;
 }
