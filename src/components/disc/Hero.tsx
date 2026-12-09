@@ -66,7 +66,7 @@ export function HeroInfo({ t, swap, muted, onMute, onPlay }: Props) {
       </div>
       <div className={`dc-htext${swap ? " swap" : ""}`}>
         <div className="dc-hk">
-          {tag ? <span className="dc-tag">{tag}</span> : null}
+          {tag ? <span className={`dc-tag${t.progress ? " hot" : ""}`}>{tag}</span> : null}
           <span className="dc-tag ghost">{CATEGORY_LABEL[t.category].replace(/s$/, "")}</span>
         </div>
         <h1 className={long ? "long" : ""}>{t.name}</h1>
@@ -79,12 +79,15 @@ export function HeroInfo({ t, swap, muted, onMute, onPlay }: Props) {
         {t.overview && <p className="dc-hsyn">{t.overview}</p>}
         <div className="dc-hact">
           {t.playEpisodeId != null && (
-            <button type="button" className="dc-btn-play" onClick={onPlay}>
+            <button type="button" className="btn" onClick={onPlay}>
               <IconPlay />
               {t.progress?.started ? "Continuar" : "Assistir"}
             </button>
           )}
-          <Link href={`/titulo/${t.id}`} className="dc-btn-ghost">Detalhes</Link>
+          <Link href={`/titulo/${t.id}`} className="btn-ghost">
+            Detalhes
+            <svg className="nudge" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" /></svg>
+          </Link>
           {t.preview && (
             <button type="button" className="dc-round" onClick={onMute} aria-label={muted ? "Ativar som da prévia" : "Silenciar a prévia"}>
               {muted ? <IconMute /> : <IconVol />}

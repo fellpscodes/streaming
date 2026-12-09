@@ -12,7 +12,7 @@ interface Props {
   metadataStatus: MetadataStatus;
 }
 
-const inputCls = "rounded border border-border bg-background px-2 py-1.5 text-sm outline-none focus:border-accent";
+const inputCls = "field px-2 py-1.5 text-sm outline-none focus:border-accent";
 
 /** Corrige nome/ano/categoria de qualquer título e refaz a busca da capa e da sinopse. */
 export function EditTitle({ id, name: n0, year: y0, category: c0, metadataStatus }: Props) {
@@ -51,7 +51,7 @@ export function EditTitle({ id, name: n0, year: y0, category: c0, metadataStatus
 
   if (!open)
     return (
-      <button onClick={() => setOpen(true)} className="rounded border border-border px-4 py-2.5 text-sm hover:border-accent">
+      <button onClick={() => setOpen(true)} className="btn-ghost">
         Corrigir título
       </button>
     );
@@ -62,15 +62,15 @@ export function EditTitle({ id, name: n0, year: y0, category: c0, metadataStatus
         <p className="text-sm text-amber-400">Nenhum metadado encontrado. Ajuste o nome (de preferência o original) e busque de novo.</p>
       )}
       <div className="flex flex-wrap items-end gap-2">
-        <label className="flex-1 basis-48 text-xs text-neutral-400">
+        <label className="flex-1 basis-48 text-xs text-muted">
           Nome para busca
           <input value={name} onChange={(e) => setName(e.target.value)} className={`${inputCls} mt-1 block w-full`} />
         </label>
-        <label className="w-24 text-xs text-neutral-400">
+        <label className="w-24 text-xs text-muted">
           Ano
           <input value={year} onChange={(e) => setYear(e.target.value)} inputMode="numeric" className={`${inputCls} mt-1 block w-full`} />
         </label>
-        <label className="text-xs text-neutral-400">
+        <label className="text-xs text-muted">
           Categoria
           <select value={category} onChange={(e) => setCategory(e.target.value as Category)} className={`${inputCls} mt-1 block`}>
             <option value="movie">Filme</option>
@@ -78,10 +78,10 @@ export function EditTitle({ id, name: n0, year: y0, category: c0, metadataStatus
             <option value="anime">Anime</option>
           </select>
         </label>
-        <button disabled={busy || !name.trim()} className="rounded bg-accent px-4 py-1.5 text-sm font-medium text-white disabled:opacity-50">
+        <button disabled={busy || !name.trim()} className="btn h-9">
           {busy ? "Buscando…" : "Salvar e buscar"}
         </button>
-        <button type="button" onClick={() => setOpen(false)} disabled={busy} className="px-2 py-1.5 text-sm text-neutral-400">Cancelar</button>
+        <button type="button" onClick={() => setOpen(false)} disabled={busy} className="btn-ghost h-9 border-transparent bg-transparent text-muted">Cancelar</button>
       </div>
       {error && <p className="text-sm text-red-400">{error}</p>}
     </form>

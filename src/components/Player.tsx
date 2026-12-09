@@ -607,7 +607,7 @@ export function Player({ episodeId, title, subtitle, backHref, prevHref, nextHre
       {phase === "error" && (
         <div className="dc-prep" role="alert">
           <p className="text-red-400">{error}</p>
-          <button onClick={switchToCompat} className="dc-btn-play">Tentar modo compatível (H.264)</button>
+          <button onClick={switchToCompat} className="btn">Tentar modo compatível (H.264)</button>
         </div>
       )}
 

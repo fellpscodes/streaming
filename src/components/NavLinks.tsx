@@ -10,8 +10,7 @@ const LINKS = [
   { href: "/configuracoes", label: "Configurações", match: (p: string) => p.startsWith("/configuracoes") },
 ];
 
-const base = "border-b-2 py-1 font-medium transition-colors";
-const idle = `${base} border-transparent text-[#c9c7c2] hover:text-white`;
+const idle = "nav-link";
 
 /** Menu sem destaque da página atual: aparece enquanto a rota dinâmica ainda resolve. */
 export function NavLinksFallback() {
@@ -35,7 +34,7 @@ export function NavLinks() {
             key={l.href}
             href={l.href}
             aria-current={active ? "page" : undefined}
-            className={active ? `${base} border-accent text-white` : idle}
+            className="nav-link"
           >
             {l.label}
           </Link>

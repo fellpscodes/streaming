@@ -95,11 +95,11 @@ export function TrendingLane({ items }: { items: TrendingAnime[] }) {
             <img src={selected.poster} alt="" className="mx-auto aspect-[2/3] w-40 shrink-0 self-start rounded object-cover sm:mx-0 sm:w-48" />
             <div className="min-w-0 flex-1 space-y-3">
               <div>
-                <h2 id="em-alta-titulo" className="text-2xl font-black leading-tight tracking-tight">{selected.name}</h2>
+                <h2 id="em-alta-titulo" className="text-2xl font-semibold leading-tight tracking-[-0.02em]">{selected.name}</h2>
                 {selected.searchName !== selected.name && <p className="text-sm text-muted">{selected.searchName}</p>}
               </div>
               <p className="flex flex-wrap gap-x-3 gap-y-1 text-sm text-muted">
-                {selected.rating != null && <span className="font-bold text-foreground">★ {selected.rating.toFixed(1)}</span>}
+                {selected.rating != null && <span className="font-semibold tabular-nums text-foreground">{selected.rating.toFixed(1).replace(".", ",")}</span>}
                 <span>{STATUS[selected.status] ?? selected.status}</span>
                 {selected.year && <span>{selected.year}</span>}
                 {selected.episodes ? <span>{selected.episodes} ep.</span> : selected.aired ? <span>{selected.aired} ep. exibidos</span> : null}
@@ -121,11 +121,11 @@ export function TrendingLane({ items }: { items: TrendingAnime[] }) {
                     // `n` torna cada clique uma busca nova: a página do Nyaa fica montada e, sem isso, mostraria a pesquisa anterior
                     router.push(`/nyaa?q=${encodeURIComponent(selected.searchName)}&n=${Date.now()}`);
                   }}
-                  className="rounded-[3px] bg-foreground px-5 py-2.5 text-sm font-extrabold text-black hover:bg-white"
+                  className="btn"
                 >
                   Buscar no Nyaa
                 </Link>
-                <button type="button" onClick={() => setSelected(null)} className="rounded-[3px] border border-border px-5 py-2.5 text-sm font-bold text-muted hover:text-white">
+                <button type="button" onClick={() => setSelected(null)} className="btn-ghost">
                   Fechar
                 </button>
               </div>

@@ -51,9 +51,9 @@ const RESOLUTIONS: Array<[NyaaResolution, string]> = [
   ["480p", "480p"],
 ];
 
-const input = "rounded-[3px] border border-border bg-surface px-3 py-2 text-sm outline-none focus:border-foreground";
-const btn = "rounded-[3px] bg-foreground px-4 py-2 text-sm font-extrabold text-black hover:bg-white disabled:cursor-not-allowed disabled:opacity-50";
-const ghost = "rounded-[3px] border border-border px-3 py-2 text-sm font-bold text-muted hover:text-white disabled:opacity-50";
+const input = "field";
+const btn = "btn";
+const ghost = "btn-ghost";
 
 const fmtBytes = (n: number) => {
   const u = ["B", "KiB", "MiB", "GiB", "TiB"];
@@ -220,16 +220,16 @@ export function NyaaClient({ initialQuery }: { initialQuery: string }) {
   const canDownload = qbt?.connected === true && qbt.folders.length > 0;
 
   return (
-    <div className="mx-auto max-w-[1200px] space-y-6">
-      <div className="space-y-1">
-        <h1 className="text-4xl font-black tracking-[-0.04em]">Buscar no Nyaa</h1>
+    <div className="space-y-6">
+      <div className="space-y-2">
+        <h1 className="text-4xl font-semibold tracking-[-0.03em]">Buscar no Nyaa</h1>
         <p className="text-sm text-muted">Procure um anime, escolha a release e o download vai para a sua biblioteca pelo qBittorrent.</p>
       </div>
 
       <QbtPanel qbt={qbt} open={showConn} onToggle={() => setShowConn((v) => !v)} onChanged={(s) => { setQbt(s); setFolderId((c) => c ?? s.defaultFolderId); setShowConn(!s.connected); }} onRetry={loadQbt} />
 
       {qbt && qbt.folders.length === 0 && (
-        <p className="rounded border border-border bg-surface p-3 text-sm" role="alert">
+        <p className="rounded-xl border border-border bg-surface p-4 text-sm" role="alert">
           Nenhuma pasta de biblioteca cadastrada.{" "}
           <Link href="/configuracoes" className="text-accent-fg underline">Cadastre uma em Configurações</Link> para poder baixar.
         </p>
@@ -238,18 +238,18 @@ export function NyaaClient({ initialQuery }: { initialQuery: string }) {
         <p className="flex flex-wrap items-center gap-2 text-sm text-muted">
           <label htmlFor="destino">Baixar em:</label>
           {qbt.folders.length > 1 ? (
-            <select id="destino" value={folderId ?? ""} onChange={(e) => setFolderId(Number(e.target.value))} className={`${input} max-w-full py-1`}>
+            <select id="destino" value={folderId ?? ""} onChange={(e) => setFolderId(Number(e.target.value))} className={`${input} h-8 max-w-full`}>
               {qbt.folders.map((f) => <option key={f.id} value={f.id}>{f.path}</option>)}
             </select>
           ) : (
-            <code id="destino" className="rounded bg-surface px-2 py-0.5 text-foreground">{qbt.folders[0].path}</code>
+            <code id="destino" className="rounded-md border border-border bg-surface px-2 py-1 font-mono text-[13px] text-foreground">{qbt.folders[0].path}</code>
           )}
         </p>
       )}
 
       {(downloads.length > 0 || downloadsError) && (
-        <section aria-labelledby="dl-h" className="space-y-2 rounded border border-border bg-surface p-4">
-          <h2 id="dl-h" className="text-lg font-black tracking-tight">Downloads</h2>
+        <section aria-labelledby="dl-h" className="space-y-3 rounded-xl border border-border bg-surface p-4">
+          <h2 id="dl-h" className="text-lg font-semibold">Downloads</h2>
           {downloadsError && <p className="text-sm text-accent-fg" role="alert">{downloadsError}</p>}
           <ul className="divide-y divide-border">
             {downloads.map((d) => (
@@ -264,7 +264,7 @@ export function NyaaClient({ initialQuery }: { initialQuery: string }) {
                     aria-valuemax={100}
                     aria-valuenow={Math.round(d.progress * 100)}
                   >
-                    <div className={`h-full ${d.phase === "error" ? "bg-accent" : d.phase === "done" ? "bg-emerald-500" : "bg-foreground"}`} style={{ width: `${d.progress * 100}%` }} />
+                    <div className={`h-full rounded-full transition-[width] duration-700 ${d.phase === "error" ? "bg-accent" : d.phase === "done" ? "bg-emerald-500" : "bg-foreground"}`} style={{ width: `${d.progress * 100}%` }} />
                   </div>
                   <p className="mt-1 text-xs text-muted">
                     {d.label} · {Math.floor(d.progress * 100)}% de {fmtBytes(d.size)}
@@ -299,7 +299,10 @@ export function NyaaClient({ initialQuery }: { initialQuery: string }) {
         <select aria-label="Ordenar por" value={filters.sort} onChange={(e) => change({ sort: e.target.value as NyaaSort })} className={input}>
           {SORTS.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
         </select>
-        <button className={btn} disabled={loading}>Buscar</button>
+        <button className={btn} disabled={loading}>
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.5" /><path d="m10.5 10.5 3 3" /></svg>
+          {loading ? "Buscando…" : "Buscar"}
+        </button>
       </form>
 
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
@@ -307,29 +310,29 @@ export function NyaaClient({ initialQuery }: { initialQuery: string }) {
           <input type="checkbox" checked={filters.trusted} onChange={(e) => change({ trusted: e.target.checked })} className="size-4 accent-[var(--accent)]" />
           Só uploaders confiáveis
         </label>
-        <select aria-label="Tipo de release" value={kind} onChange={(e) => setKind(e.target.value as typeof kind)} className={`${input} py-1`}>
+        <select aria-label="Tipo de release" value={kind} onChange={(e) => setKind(e.target.value as typeof kind)} className={`${input} h-8`}>
           <option value="">Episódios e pacotes</option>
           <option value="episode">Só episódios avulsos</option>
           <option value="batch">Só pacotes (temporada/batch)</option>
         </select>
-        <select aria-label="Fansub" value={group} onChange={(e) => setGroup(e.target.value)} className={`${input} py-1`} disabled={groups.length === 0}>
+        <select aria-label="Fansub" value={group} onChange={(e) => setGroup(e.target.value)} className={`${input} h-8`} disabled={groups.length === 0}>
           <option value="">Qualquer fansub</option>
           {groups.map(([g, n]) => <option key={g} value={g}>{g} ({n})</option>)}
         </select>
       </div>
 
       <div aria-live="polite" className="text-sm text-muted">
-        {loading ? "Buscando…" : result && `${result.total.toLocaleString("pt-BR")} resultado(s) no Nyaa${shown.length !== result.items.length ? ` · mostrando ${shown.length} de ${result.items.length} desta página` : ""}`}
+        {loading ? "Buscando…" : result && `${result.total.toLocaleString("pt-BR")} ${result.total === 1 ? "resultado" : "resultados"} no Nyaa${shown.length !== result.items.length ? ` · mostrando ${shown.length} de ${result.items.length} desta página` : ""}`}
       </div>
 
-      {error && <p className="rounded border border-border bg-surface p-3 text-sm text-accent-fg" role="alert">{error}</p>}
+      {error && <p className="rounded-xl border border-border bg-surface p-4 text-sm text-accent-fg" role="alert">{error}</p>}
 
       {result && !error && (
         shown.length === 0 && !loading ? (
-          <p className="rounded border border-dashed border-border p-10 text-center text-sm text-muted">Nada encontrado com esses filtros.</p>
+          <p className="rounded-xl border border-dashed border-border p-10 text-center text-sm text-muted">Nada encontrado com esses filtros.</p>
         ) : (
-          <ul className={`divide-y divide-border rounded border border-border ${loading ? "opacity-60" : ""}`}>
-            {shown.map((i) => <Row key={i.id} item={i} cover={covers[i.show]} coverPending={!(i.show in covers)} sent={sent[i.infoHash]} canDownload={canDownload} onDownload={() => download(i)} />)}
+          <ul className={`divide-y divide-border overflow-hidden rounded-xl border border-border transition-opacity duration-200 ${loading ? "opacity-60" : ""}`}>
+            {shown.map((i) => <Row key={i.id} item={i} cover={covers[i.show]} coverPending={!(i.show in covers)} sent={sent[i.infoHash]} canDownload={canDownload} onDownload={() => download(i)} onConnect={() => { setShowConn(true); scrollTo({ top: 0, behavior: "smooth" }); }} />)}
           </ul>
         )
       )}
@@ -346,35 +349,35 @@ export function NyaaClient({ initialQuery }: { initialQuery: string }) {
 }
 
 function Badge({ children, tone = "plain" }: { children: React.ReactNode; tone?: "plain" | "good" | "warn" | "accent" }) {
-  const cls = { plain: "border-border text-muted", good: "border-emerald-700 text-emerald-400", warn: "border-amber-700 text-amber-400", accent: "border-foreground/60 text-foreground" }[tone];
-  return <span className={`rounded-sm border px-1.5 py-px text-[11px] font-bold uppercase tracking-wide ${cls}`}>{children}</span>;
+  const cls = { plain: "border-white/10 text-muted", good: "border-emerald-500/30 text-emerald-400", warn: "border-amber-500/30 text-amber-400", accent: "border-white/30 text-foreground" }[tone];
+  return <span className={`rounded-md border px-1.5 py-px text-[11px] font-medium tabular-nums ${cls}`}>{children}</span>;
 }
 
 /** Miniatura da capa; sem capa mostra a inicial do nome, e enquanto a busca não volta, um bloco pulsando. */
 function Thumb({ cover, pending, name }: { cover?: Cover | null; pending: boolean; name: string }) {
   return (
-    <div className="aspect-[2/3] w-12 shrink-0 self-start overflow-hidden rounded-[3px] bg-surface ring-1 ring-border sm:w-14" title={cover ? cover.name : undefined}>
+    <div className="aspect-[2/3] w-12 shrink-0 self-start overflow-hidden rounded-md bg-surface ring-1 ring-white/10 sm:w-14" title={cover ? cover.name : undefined}>
       {cover ? (
         // eslint-disable-next-line @next/next/no-img-element -- capa vinda do AniList
         <img src={cover.url} alt="" loading="lazy" draggable={false} className="size-full object-cover" />
       ) : pending ? (
         <div className="size-full animate-pulse bg-border/60" aria-hidden />
       ) : (
-        <div className="flex size-full items-center justify-center text-lg font-black text-muted" aria-hidden>{name.charAt(0).toUpperCase()}</div>
+        <div className="flex size-full items-center justify-center text-lg font-medium text-muted" aria-hidden>{name.charAt(0).toUpperCase()}</div>
       )}
     </div>
   );
 }
 
-function Row({ item, cover, coverPending, sent, canDownload, onDownload }: { item: NyaaItem; cover?: Cover | null; coverPending: boolean; sent?: Sent; canDownload: boolean; onDownload: () => void }) {
+function Row({ item, cover, coverPending, sent, canDownload, onDownload, onConnect }: { item: NyaaItem; cover?: Cover | null; coverPending: boolean; sent?: Sent; canDownload: boolean; onDownload: () => void; onConnect: () => void }) {
   const { info } = item;
   const busy = sent?.state === "sending";
   const done = sent?.state === "sent" || sent?.state === "exists";
   return (
-    <li className="flex flex-wrap items-center gap-x-4 gap-y-3 p-3 sm:p-4">
+    <li className="flex flex-wrap items-center gap-x-4 gap-y-3 p-3 transition-colors duration-200 hover:bg-white/[0.03] sm:p-4">
       <Thumb cover={cover} pending={coverPending} name={item.show} />
       <div className="min-w-0 flex-1 basis-56 space-y-1.5 sm:basis-72">
-        <a href={item.url} target="_blank" rel="noopener noreferrer" className="break-words text-sm font-medium hover:underline">{item.title}</a>
+        <a href={item.url} target="_blank" rel="noopener noreferrer" className="break-words text-sm font-medium underline-offset-4 hover:underline">{item.title}</a>
         <div className="flex flex-wrap gap-1.5">
           {info.resolution && <Badge tone="accent">{info.resolution}</Badge>}
           {info.codec && <Badge>{info.codec}</Badge>}
@@ -398,15 +401,14 @@ function Row({ item, cover, coverPending, sent, canDownload, onDownload }: { ite
         </p>
         {sent?.state === "error" && <p className="text-xs text-accent-fg" role="alert">{sent.message}</p>}
       </div>
-      <button
-        type="button"
-        className={`${btn} min-w-28`}
-        disabled={!canDownload || busy || done}
-        onClick={onDownload}
-        title={canDownload ? undefined : "Conecte o qBittorrent para baixar"}
-      >
-        {busy ? "Enviando…" : sent?.state === "sent" ? "Na lista ✓" : sent?.state === "exists" ? "Já na lista" : "Baixar"}
-      </button>
+      {canDownload ? (
+        <button type="button" className={`${btn} min-w-28`} disabled={busy || done} onClick={onDownload}>
+          {!busy && !done && <svg className="dl" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M8 2.5v8M4.5 7 8 10.5 11.5 7M3 13.5h10" /></svg>}
+          {busy ? "Enviando…" : sent?.state === "sent" ? "Na lista" : sent?.state === "exists" ? "Já na lista" : "Baixar"}
+        </button>
+      ) : (
+        <button type="button" className={`${ghost} min-w-28 text-muted`} onClick={onConnect}>Conectar qBittorrent</button>
+      )}
     </li>
   );
 }
@@ -463,18 +465,18 @@ function QbtPanel({ qbt, open, onToggle, onChanged, onRetry }: {
           <span aria-hidden className={`size-2 rounded-full ${qbt.connected ? "bg-emerald-400" : "bg-amber-400"}`} />
           {qbt.connected ? `qBittorrent conectado (${qbt.version})` : "qBittorrent não conectado"}
         </span>
-        <button type="button" className="text-muted underline hover:text-white" onClick={onToggle} aria-expanded={open}>
+        <button type="button" className="text-muted underline underline-offset-4 transition-colors duration-200 hover:text-white" onClick={onToggle} aria-expanded={open}>
           {open ? "Esconder configuração" : "Configurar conexão"}
         </button>
       </p>
       {open && (
-        <form onSubmit={save} className="space-y-3 rounded border border-border bg-surface p-4">
+        <form onSubmit={save} className="page-in space-y-4 rounded-xl border border-border bg-surface p-4">
           {!qbt.connected && (
             <div className="space-y-2 text-sm text-muted">
               {qbt.error && <p className="text-accent-fg" role="alert">{qbt.error}</p>}
               <p>
-                O app envia os downloads ao qBittorrent pela Interface Web dele. No qBittorrent: <b className="text-foreground">Ferramentas → Opções → Interface Web</b>,
-                marque <b className="text-foreground">Interface de usuário Web (controle remoto)</b>, anote a porta e <b className="text-foreground">defina um usuário e uma senha</b>:
+                O app envia os downloads ao qBittorrent pela Interface Web dele. No qBittorrent: <b className="font-medium text-foreground">Ferramentas → Opções → Interface Web</b>,
+                marque <b className="font-medium text-foreground">Interface de usuário Web (controle remoto)</b>, anote a porta e <b className="font-medium text-foreground">defina um usuário e uma senha</b>:
                 as versões novas não ligam a interface sem eles. Depois informe tudo abaixo.
               </p>
             </div>

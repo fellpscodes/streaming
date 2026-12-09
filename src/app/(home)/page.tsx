@@ -25,7 +25,7 @@ async function HomeContent() {
     return (
       <div className="mx-auto flex min-h-[70vh] max-w-xl flex-col items-center justify-center px-4 pt-24 text-center" role="status">
         {scanning && <div className="mb-4 size-8 animate-spin rounded-full border-2 border-border border-t-accent" aria-hidden />}
-        <h1 className="mb-2 text-3xl font-black tracking-tight">
+        <h1 className="mb-2 text-3xl font-semibold tracking-[-0.02em]">
           {scanning ? "Varredura em andamento" : hasFolder ? "Seu catálogo está vazio" : "Bem-vindo ao seu streaming"}
         </h1>
         <p className="mb-6 text-sm text-muted">
@@ -36,7 +36,7 @@ async function HomeContent() {
               : "Comece cadastrando a pasta onde estão seus filmes, séries e animes."}
         </p>
         {!scanning && (
-          <Link href="/configuracoes" className="rounded-[3px] bg-foreground px-5 py-2.5 text-sm font-extrabold text-black">
+          <Link href="/configuracoes" className="btn">
             {hasFolder ? "Escanear agora" : "Configurar pasta"}
           </Link>
         )}
