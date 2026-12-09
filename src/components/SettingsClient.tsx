@@ -72,48 +72,49 @@ export function SettingsClient({ tmdbConfigured }: { tmdbConfigured: boolean }) 
   const pct = scan && (scan.phase === "saving" || scan.phase === "metadata") && scan.total ? Math.round((scan.processed / scan.total) * 100) : null;
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-12">
       {!tmdbConfigured && (
-        <div role="alert" className="rounded border border-amber-500/50 bg-amber-500/10 p-4 text-sm text-amber-200">
+        <div role="alert" className="rounded-xl border border-amber-500/50 bg-amber-500/10 p-4 text-sm text-amber-200">
           <strong>Chave do TMDB não configurada.</strong> Filmes e séries ficam sem capa e sinopse. Defina{" "}
           <code className="rounded bg-black/40 px-1">TMDB_API_KEY</code> (ou <code className="rounded bg-black/40 px-1">TMDB_READ_TOKEN</code>) no
           arquivo <code className="rounded bg-black/40 px-1">.env.local</code> e reinicie o servidor. Animes funcionam sem chave.
         </div>
       )}
       <section>
-        <h2 className="mb-3 text-xl font-extrabold tracking-[-0.025em]">Pastas-mãe</h2>
+        <h2 className="mb-4 text-xl font-semibold tracking-[-0.015em]">Pastas-mãe</h2>
         {picking ? (
           <FolderPicker onPick={addFolder} onCancel={() => setPicking(false)} />
         ) : (
-          <button onClick={() => setPicking(true)} className="rounded bg-accent px-4 py-2 text-sm font-medium text-white">
-            + Adicionar pasta
+          <button onClick={() => setPicking(true)} className="btn-ghost">
+            <svg className="spin" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true"><path d="M8 3v10M3 8h10" /></svg>
+            Adicionar pasta
           </button>
         )}
 
         <ul className="mt-4 space-y-2">
-          {folders === null && <li className="text-sm text-neutral-400">Carregando…</li>}
+          {folders === null && <li className="text-sm text-muted">Carregando…</li>}
           {folders?.length === 0 && !picking && (
-            <li className="rounded border border-dashed border-border p-6 text-center text-sm text-neutral-400">
+            <li className="rounded-xl border border-dashed border-border p-6 text-center text-sm text-muted">
               Nenhuma pasta configurada. Adicione a pasta que contém uma subpasta por título.
             </li>
           )}
           {folders?.map((f) => (
-            <li key={f.id} className="space-y-2 rounded border border-border bg-surface px-3 py-3">
+            <li key={f.id} className="space-y-3 rounded-xl border border-border bg-surface p-4 transition-colors duration-200 hover:border-white/20">
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0">
                   <p className="truncate font-mono text-sm" title={f.path}>{f.path}</p>
-                  <p className="text-xs text-neutral-400">{f.titleCount} título(s)</p>
+                  <p className="text-xs text-muted">{f.titleCount} {f.titleCount === 1 ? "título" : "títulos"}</p>
                 </div>
-                <button onClick={() => removeFolder(f.id)} className="shrink-0 text-sm text-neutral-400 hover:text-red-400">
+                <button onClick={() => removeFolder(f.id)} className="shrink-0 rounded-md px-2 py-1 text-sm text-muted transition-colors duration-200 hover:bg-red-500/10 hover:text-red-400">
                   Remover
                 </button>
               </div>
-              <label className="block text-xs text-neutral-400">
+              <label className="block text-xs text-muted">
                 Conteúdo
                 <select
                   value={f.kind}
                   onChange={(e) => changeKind(f.id, e.target.value as FolderKind)}
-                  className="ml-2 rounded border border-border bg-background px-2 py-1 text-sm text-foreground outline-none focus:border-accent"
+                  className="field ml-2 h-8 bg-background px-2"
                 >
                   {(Object.keys(KIND_LABEL) as FolderKind[]).map((k) => (
                     <option key={k} value={k}>{KIND_LABEL[k]}</option>
@@ -126,20 +127,21 @@ export function SettingsClient({ tmdbConfigured }: { tmdbConfigured: boolean }) 
       </section>
 
       <section>
-        <h2 className="mb-3 text-xl font-extrabold tracking-[-0.025em]">Varredura</h2>
+        <h2 className="mb-4 text-xl font-semibold tracking-[-0.015em]">Varredura</h2>
         <button
           onClick={startScan}
           disabled={running || !folders?.length}
-          className="rounded bg-accent px-4 py-2 text-sm font-medium text-white disabled:opacity-50"
+          className="btn"
         >
+          <svg className={running ? "animate-spin" : "spin"} viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true"><path d="M13.5 8A5.5 5.5 0 1 1 11.9 4.1M13.5 2.5v3h-3" /></svg>
           {running ? "Escaneando…" : "Escanear agora"}
         </button>
 
         {scan && scan.phase !== "idle" && (
           <div className="mt-4 space-y-2" aria-live="polite">
-            <div className="h-2 overflow-hidden rounded bg-surface" role="progressbar" aria-label="Progresso da varredura" aria-valuemin={0} aria-valuemax={100} aria-valuenow={scan.phase === "done" ? 100 : (pct ?? undefined)}>
+            <div className="h-1.5 overflow-hidden rounded-full bg-surface" role="progressbar" aria-label="Progresso da varredura" aria-valuemin={0} aria-valuemax={100} aria-valuenow={scan.phase === "done" ? 100 : (pct ?? undefined)}>
               <div
-                className={`h-full bg-accent transition-all ${pct === null && running ? "w-1/3 animate-pulse" : ""}`}
+                className={`h-full rounded-full ${scan.phase === "done" ? "bg-foreground/70" : "bg-accent"} ${pct === null && running ? "scan-indeterminate w-1/3" : "transition-[width] duration-500"}`}
                 style={pct !== null || !running ? { width: `${scan.phase === "done" ? 100 : (pct ?? 0)}%` } : undefined}
               />
             </div>
@@ -147,7 +149,7 @@ export function SettingsClient({ tmdbConfigured }: { tmdbConfigured: boolean }) 
               {scan.phase === "walking" && `Procurando arquivos… ${scan.filesFound} encontrados`}
               {scan.phase === "saving" && `Processando ${scan.processed}/${scan.total}${scan.current ? ` · ${scan.current}` : ""}`}
               {scan.phase === "metadata" && `Buscando capas e sinopses ${scan.processed}/${scan.total}${scan.current ? ` · ${scan.current}` : ""}`}
-              {scan.phase === "done" && `Concluído: ${scan.filesFound} arquivos.`}
+              {scan.phase === "done" && `Concluído: ${scan.filesFound} ${scan.filesFound === 1 ? "arquivo" : "arquivos"}`}
               {scan.phase === "error" && <span className="text-red-400">Erro: {scan.error}</span>}
             </p>
             {scan.warnings.map((w) => (
@@ -158,10 +160,11 @@ export function SettingsClient({ tmdbConfigured }: { tmdbConfigured: boolean }) 
       </section>
 
       <section>
-        <h2 className="mb-3 text-xl font-extrabold tracking-[-0.025em]">Correção manual</h2>
-        <p className="mb-3 text-sm text-neutral-400">Títulos que o scanner não conseguiu reconhecer com segurança.</p>
-        <Link href="/configuracoes/correcao" className="inline-block rounded border border-border px-4 py-2 text-sm hover:border-accent">
+        <h2 className="mb-4 text-xl font-semibold tracking-[-0.015em]">Correção manual</h2>
+        <p className="mb-4 text-sm text-muted">Títulos que o scanner não conseguiu reconhecer com segurança.</p>
+        <Link href="/configuracoes/correcao" className="btn-ghost">
           Revisar títulos
+          <svg className="nudge" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" /></svg>
         </Link>
       </section>
       {version && <p className="text-xs text-muted">Versão em execução: {version}</p>}

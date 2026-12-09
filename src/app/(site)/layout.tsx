@@ -5,7 +5,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
   return (
     <>
       <SiteHeader />
-      <main id="conteudo" className="flex-1 px-[var(--gut)] py-6">{children}</main>
+      <main id="conteudo" className="page-in mx-auto w-full max-w-[1600px] flex-1 px-[var(--gut)] pb-16 pt-8">{children}</main>
     </>
   );
 }

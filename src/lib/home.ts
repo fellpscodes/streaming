@@ -52,7 +52,12 @@ export function getHomeData(): HomeData {
   const rowById = new Map(rows.map((r) => [r.id, r]));
   const lanes: HomeLane[] = [];
   const add = (id: string, label: string, list: TitleRow[], min = 1, max = 24) => {
-    if (list.length >= min) lanes.push({ id, label, ids: list.slice(0, max).map((r) => r.id) });
+    if (list.length < min) return;
+    const ids = list.slice(0, max).map((r) => r.id);
+    // biblioteca pequena: uma fileira com exatamente os mesmos títulos de outra só repete a Home
+    const key = [...ids].sort((x, y) => x - y).join();
+    if (lanes.some((l) => [...l.ids].sort((x, y) => x - y).join() === key)) return;
+    lanes.push({ id, label, ids });
   };
 
   const continueIds = continuing.map((c) => c.titleId).filter((i) => rowById.has(i));

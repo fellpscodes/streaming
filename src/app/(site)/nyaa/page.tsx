@@ -6,7 +6,7 @@ export const metadata = { title: "Buscar no Nyaa · Streaming" };
 
 export default function NyaaPage(props: PageProps<"/nyaa">) {
   return (
-    <Suspense fallback={<div className="mx-auto h-64 max-w-[1200px] animate-pulse rounded bg-surface" aria-busy="true" aria-label="Carregando" />}>
+    <Suspense fallback={<div className="h-64 animate-pulse rounded bg-surface" aria-busy="true" aria-label="Carregando" />}>
       <Nyaa searchParams={props.searchParams} />
     </Suspense>
   );

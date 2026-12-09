@@ -18,7 +18,7 @@ interface ReviewTitle {
   episodes: Ep[];
 }
 
-const inputCls = "rounded border border-border bg-background px-2 py-1 text-sm outline-none focus:border-accent";
+const inputCls = "field px-2 py-1 text-sm outline-none focus:border-accent";
 const btnCls = "rounded bg-accent px-3 py-1 text-sm font-medium text-white disabled:opacity-50";
 const basename = (p: string) => p.split(/[\\/]/).pop() ?? p;
 const toNum = (v: string) => (v.trim() === "" ? null : Number(v));
@@ -33,10 +33,10 @@ export function ReviewClient() {
     fetch("/api/review").then((r) => r.json()).then(setItems);
   }, []);
 
-  if (items === null) return <p className="text-sm text-neutral-400">Carregando…</p>;
+  if (items === null) return <p className="text-sm text-muted">Carregando…</p>;
   if (items.length === 0)
     return (
-      <div className="rounded border border-dashed border-border p-8 text-center text-sm text-neutral-400">
+      <div className="rounded border border-dashed border-border p-8 text-center text-sm text-muted">
         Nada para corrigir. Todos os títulos foram reconhecidos.
       </div>
     );
@@ -71,15 +71,15 @@ function TitleCard({ title, onSaved }: { title: ReviewTitle; onSaved: () => void
     <li className="space-y-3 rounded border border-border bg-surface p-4">
       <p className="text-sm text-amber-400">{title.reviewReason}</p>
       <div className="flex flex-wrap items-end gap-2">
-        <label className="flex-1 text-xs text-neutral-400">
+        <label className="flex-1 text-xs text-muted">
           Título
           <input value={name} onChange={(e) => setName(e.target.value)} className={`${inputCls} mt-1 block w-full`} />
         </label>
-        <label className="w-24 text-xs text-neutral-400">
+        <label className="w-24 text-xs text-muted">
           Ano
           <input value={year} onChange={(e) => setYear(e.target.value)} inputMode="numeric" className={`${inputCls} mt-1 block w-full`} />
         </label>
-        <label className="text-xs text-neutral-400">
+        <label className="text-xs text-muted">
           Categoria
           <select value={category} onChange={(e) => setCategory(e.target.value as Category)} className={`${inputCls} mt-1 block`}>
             <option value="movie">Filme</option>
@@ -100,7 +100,7 @@ function TitleCard({ title, onSaved }: { title: ReviewTitle; onSaved: () => void
         </ul>
       )}
       {category === "movie" && title.episodes.length > 1 && (
-        <p className="text-sm text-neutral-400">
+        <p className="text-sm text-muted">
           Este título tem {title.episodes.length} vídeos; mude a categoria para Série/Anime para numerar os episódios.
         </p>
       )}
